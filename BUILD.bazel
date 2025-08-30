@@ -1,0 +1,7 @@
+load("@gazelle//:def.bzl", "gazelle")
+
+# Keep BUILD files in sync with Go code
+gazelle(
+    name = "gazelle",
+    args = ["-build_file_name=BUILD.bazel"],
+)

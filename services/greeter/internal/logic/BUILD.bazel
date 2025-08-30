@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "logic",
+    srcs = ["logic.go"],
+    importpath = "github.com/kumarvinayak490/my-monorepo/services/greeter/internal/logic",
+    visibility = ["//services/greeter:__subpackages__"],
+)
+
+go_test(
+    name = "logic_test",
+    srcs = ["logic_test.go"],
+    embed = [":logic"],
+)

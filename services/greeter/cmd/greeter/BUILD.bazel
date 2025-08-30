@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "greeter_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/kumarvinayak490/my-monorepo/services/greeter/cmd/greeter",
+    visibility = ["//visibility:private"],
+    deps = ["//services/greeter/internal/logic"],
+)
+
+go_binary(
+    name = "greeter",
+    embed = [":greeter_lib"],
+    visibility = ["//visibility:public"],
+)

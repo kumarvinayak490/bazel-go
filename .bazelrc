@@ -1,0 +1,9 @@
+build --color=yes
+test  --color=yes
+# Faster, repeatable builds:
+build --action_env=GOFLAGS=
+build --sandbox_tmpfs_path=/tmp
+# Cache:
+build --disk_cache=~/.cache/bazel
+# Show test output on failure:
+test --test_output=errors
